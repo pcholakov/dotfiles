@@ -80,11 +80,13 @@ Log: `/opt/homebrew/var/log/kanata.log`. Emergency exit: Left Ctrl + Space + Esc
 |---|---|
 | Hold S / D / F / V | Ctrl / Shift / Alt / Cmd (left hand) |
 | Hold L / K / J / M | Ctrl / Shift / Alt / Cmd (right hand) |
-| Caps tap / hold | Caps word / Fn layer (same as holding Fn) |
+| Hold Caps (or Fn) | Nav layer (rows below) |
+| Shift, Shift (within 300ms) | Caps word on / off |
+| Caps + S / D / F / V | Plain Ctrl / Shift / Alt / Cmd (Caps+F+H deletes a word; hold Caps first) |
 | J+L + 1..5 | AeroSpace workspace (Ctrl+Alt+number) |
 | Fn or Caps + I / J / K / L | Up / Left / Down / Right |
 | Fn or Caps + U / O | Page Up / Page Down |
-| Fn or Caps + H / N | Backspace / Forward delete (add F for whole words) |
+| Fn or Caps + H / N | Backspace / Forward delete |
 | Fn or Caps + ; | Return |
 | Fn + Backspace | Forward delete |
 | Fn + arrows | Home / End / Page Up / Page Down |

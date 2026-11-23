@@ -3,7 +3,8 @@
 ;;
 ;;   left hand:  s = ctrl   d = shift   f = alt   v = cmd
 ;;   right hand: l = ctrl   k = shift   j = alt   m = cmd
-;;   caps:       tap = caps word, hold = fn layer (IJKL arrows etc.)
+;;   caps:       hold = nav layer (IJKL arrows etc.)
+;;   shift:      double-tap either shift = caps word
 ;;
 ;; Kanata re-emits keys through the Karabiner virtual keyboard, so the macOS
 ;; "Caps Lock -> Control" setting for the built-in keyboard no longer applies.
@@ -20,12 +21,12 @@
 ;; The number row is included so modifier + number shortcuts count as
 ;; opposite-hand (j+l+1 = ctrl+alt+1); unlisted keys resolve as letters.
 (defhands
-  (left  esc grv 1 2 3 4 5 tab q w e r t a s d f g z x c v b)
-  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . /))
+  (left  esc grv 1 2 3 4 5 tab q w e r t a s d f g lsft z x c v b)
+  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . / rsft))
 
 (defsrc
   caps s d f j k l i u o h ; v m n
-  fn bspc left right up down
+  lsft rsft fn bspc left right up down
   f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12
 )
 
@@ -69,34 +70,48 @@
       (timeout hold) (tap-repress-timeout $repress-time)
       (neutral-keys j k l) (unknown-hand tap))
 
-  ;; The fn layer as soon as another key is pressed (tap-hold-press), including
-  ;; right after typing, so prior-idle is disabled for it. Unlike the real fn
-  ;; key it doesn't send fn to macOS. Caps word ends on space, punctuation, or
-  ;; 5s idle (QMK's default idle timeout).
-  caps (tap-hold-press 200 $hold-time (caps-word 5000) (layer-while-held fn-layer)
-         (require-prior-idle 0))
+  caps (layer-while-held nav)
+  ;; Fn still reaches macOS (globe shortcuts) and also holds the nav layer, so
+  ;; Fn+F-keys, Fn+Backspace and Fn+arrows behave like the stock keyboard.
+  fn (multi fn (layer-while-held nav))
 
-  ;; macOS applies fn+key translations (fn+backspace = delete, fn+arrows =
-  ;; home/end/page) inside the built-in keyboard's own driver, so they are lost
-  ;; once kanata re-emits keys through the virtual keyboard. Re-create them
-  ;; here; fn itself is still sent for globe shortcuts. fn + IJKL are arrows,
-  ;; matching the Voyager's arrow layer.
-  ;;
-  ;; Top row: plain = F1-F12; fn = the MacBook Pro's printed media functions.
-  ;; Kanata has no output for Spotlight, Dictation or Do Not Disturb, so
-  ;; fn+F4/F5/F6 stay F-keys; fn+F3 sends ctrl+up (Mission Control's default
-  ;; shortcut).
-  fn (multi fn (layer-while-held fn-layer))
+  ;; Shift is pressed immediately, so shift+click and held shift work as
+  ;; normal. A second shift press within 300ms of the first, with nothing typed
+  ;; in between, toggles caps word instead of pressing shift: a shift output
+  ;; would itself end caps word. key-history holds output keys, so recency 1 is
+  ;; the previous shift press. Caps word ends on space, punctuation, or 5s idle
+  ;; (QMK's default idle timeout).
+  lsft (switch
+    ((and (or (key-history lsft 1) (key-history rsft 1)) (key-timing 1 lt 300)))
+      (caps-word-toggle 5000) break
+    () lsft break)
+  rsft (switch
+    ((and (or (key-history lsft 1) (key-history rsft 1)) (key-timing 1 lt 300)))
+      (caps-word-toggle 5000) break
+    () rsft break)
 )
 
 (deflayer base
   @caps @s @d @f @j   @k   @l    i  u    o    h    ;    @v   @m   n
-  @fn   bspc left right up   down
+  @lsft @rsft @fn bspc left right up   down
   f1    f2   f3   f4    f5   f6   f7   f8   f9   f10  f11  f12
 )
 
-(deflayer fn-layer
-  _     _  _  _  left down right up pgup pgdn bspc ret  _    _    del
-  _     del home end  pgup pgdn
+;; Held Caps or Fn. macOS applies the stock keyboard's
+;; fn+key translations (fn+backspace = delete, fn+F-keys = media) inside the
+;; built-in keyboard's own driver, so they are lost once kanata re-emits keys
+;; through the virtual keyboard. This layer re-creates the useful ones; IJKL
+;; are arrows, matching the Voyager's arrow layer.
+;;
+;; Top row: plain = F1-F12; Caps = the MacBook Pro's printed media functions.
+;; Kanata has no output for Spotlight, Dictation or Do Not Disturb, so
+;; Caps+F4/F5/F6 stay F-keys; Caps+F3 sends ctrl+up (Mission Control's default
+;; shortcut).
+;; S/D/F/V are plain modifiers here, not home-row mods: a home-row key pressed
+;; within the prior-idle window after Caps would otherwise resolve to its
+;; letter, so Caps+F+H (alt+backspace, delete word) would type f.
+(deflayer nav
+  _     lctl lsft lalt left down right up pgup pgdn bspc ret  lmet _    del
+  _     _     _  del  home end   pgup pgdn
   brdn  brup C-up _   _    _    prev pp   next mute vold volu
 )

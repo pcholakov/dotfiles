@@ -42,11 +42,11 @@ swap in your own apps in `aerospace.toml`.
 
 ## Kanata (built-in MacBook keyboard only)
 
-Home-row mods (S/D/F/V and L/K/J/M = Ctrl/Shift/Alt/Cmd) and an Fn layer
-reached by holding Fn or Caps: IJKL arrows, U/O PgUp/PgDn, H backspace,
-; return, N delete, Backspace delete, arrows Home/End/PgUp/PgDn, top row media
-keys (plain top row is F1-F12). Tapping Caps starts caps word. The Voyager
-does its own home-row mods and is not grabbed.
+Home-row mods (S/D/F/V and L/K/J/M = Ctrl/Shift/Alt/Cmd) and a nav layer
+reached by holding Caps or Fn: IJKL arrows, U/O PgUp/PgDn, H backspace,
+; return, N delete, S/D/F/V plain modifiers, Backspace delete, arrows
+Home/End/PgUp/PgDn, top row media keys (plain top row is F1-F12). Double-tap
+either Shift for caps word. The Voyager does its own home-row mods and is not grabbed.
 
 Kanata 1.12 needs **Karabiner-DriverKit-VirtualHIDDevice v6.2.0**. Full
 Karabiner-Elements 16 ships a newer driver daemon (8.x) that Kanata can't talk
