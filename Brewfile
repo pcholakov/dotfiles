@@ -6,3 +6,4 @@
 tap "nikitabobko/tap"
 cask "aerospace"
 brew "kanata"
+brew "choose-gui"   # window picker (Ctrl+Alt+W)

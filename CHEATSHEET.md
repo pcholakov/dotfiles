@@ -13,6 +13,7 @@ row (Kanata). IJKL mirror the arrow layer. The config auto-reloads on save.
 | Mod + Shift + I/J/K/L | Move window; moving sideways out of a stack makes it its own column again |
 | Mod + O / U | Grow / shrink focused window (also Mod + = / -) |
 | Mod + F | Fullscreen toggle |
+| Mod + W | Window picker: fuzzy-pick any window on this workspace, incl. floating and Cmd+H-hidden |
 | Mod + / | Tiles: toggle side-by-side vs top/bottom |
 | Mod + , | Toggle side-by-side accordion vs columns (never vertical) |
 | Mod + 1..5 | Switch workspace |

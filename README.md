@@ -24,10 +24,10 @@ the laptop via Kanata).
    ```
    cp ~/dotfiles/aerospace/aerospace.toml ~/.aerospace.toml
    mkdir -p ~/.config/aerospace
-   cp ~/dotfiles/aerospace/smart-gaps.sh ~/.config/aerospace/
-   chmod +x ~/.config/aerospace/smart-gaps.sh
+   cp ~/dotfiles/aerospace/smart-gaps.sh ~/dotfiles/aerospace/window-picker.sh ~/.config/aerospace/
+   chmod +x ~/.config/aerospace/*.sh
    ```
-   The config calls the script by absolute path (`/Users/pavel/...`); change it
+   The config calls the scripts by absolute path (`/Users/pavel/...`); change it
    if your home directory differs.
 2. Open AeroSpace once and grant it Accessibility when asked. The config sets
    `start-at-login`, so it runs at every login after that.
@@ -36,6 +36,9 @@ the laptop via Kanata).
 Dell with per-app widths, and removes the margins when two or more windows are
 tiled. AeroSpace runs it from its focus, workspace and new-window callbacks.
 The monitor match (`DELL`) and widths are set at the top of the script.
+
+Ctrl+Alt+W lists the focused workspace's windows (including floating and
+Cmd+H-hidden ones) in a fuzzy picker (`choose-gui`) and focuses the one picked.
 
 Alt+1..5 open or focus Dia, Claude, iTerm2, Slack and Obsidian by bundle ID;
 swap in your own apps in `aerospace.toml`.

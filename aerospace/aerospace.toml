@@ -55,6 +55,7 @@ exec-on-workspace-change = ['/bin/bash', '-c', '/Users/pavel/.config/aerospace/s
     ctrl-alt-slash = 'layout tiles horizontal vertical'      # side-by-side, toggle split direction
     ctrl-alt-comma = ['layout h_accordion h_tiles',          # toggle side-by-side stack <-> columns
                       'exec-and-forget /Users/pavel/.config/aerospace/smart-gaps.sh']
+    ctrl-alt-w     = 'exec-and-forget /Users/pavel/.config/aerospace/window-picker.sh'  # pick a window on this workspace
     ctrl-alt-f     = 'fullscreen'                            # temporary zoom on one window
     ctrl-alt-u     = 'resize smart -100'   # shrink (U/O flank the IJKL cluster)
     ctrl-alt-o     = 'resize smart +100'   # grow
