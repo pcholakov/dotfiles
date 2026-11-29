@@ -1,6 +1,6 @@
 # dotfiles
 
-macOS window management and laptop keyboard config.
+macOS window management, laptop keyboard and shared zsh config.
 
 These are copies, not symlinks: `smart-gaps.sh` rewrites the Dell gap values in
 the live `~/.aerospace.toml` many times a day, so the committed config keeps
@@ -80,3 +80,22 @@ to (`connect_failed asio.system:2`), so don't install Karabiner-Elements.
 
 Apply config changes with `sudo launchctl kickstart -k system/sh.brew.kanata`.
 Log: `/opt/homebrew/var/log/kanata.log`. Emergency exit: Left Ctrl + Space + Esc.
+
+## zsh (shared by every user on the Mac)
+
+`zsh/zshrc` holds the interactive setup common to all users: history, line
+editing (including Alt+Left/Right word motion in any terminal), fzf, zoxide,
+prompt and aliases. It lives in `/Users/Shared/zsh` because home directories
+are private, so other users can't read a copy or symlink under `~pavel`.
+
+1. Copy it into place (group-writable so admins can edit it):
+   ```
+   mkdir -p /Users/Shared/zsh
+   cp ~/dotfiles/zsh/zshrc /Users/Shared/zsh/zshrc
+   chmod 664 /Users/Shared/zsh/zshrc
+   ```
+2. Source it at the top of each user's `~/.zshrc`, before their own PATH,
+   environment, completions and aliases:
+   ```
+   source /Users/Shared/zsh/zshrc
+   ```

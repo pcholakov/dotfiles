@@ -1,0 +1,96 @@
+# Interactive zsh setup shared by every user on this Mac. Each user's
+# ~/.zshrc sources this first, then adds their own PATH, environment,
+# completions and aliases. History stays per user (~/.zsh_history).
+
+typeset -U path   # drop duplicate PATH entries
+# Rust comes from Homebrew's rustup, whose cargo/rustc proxies live in its
+# keg; each user's toolchains are in ~/.rustup, and `cargo install` puts
+# binaries in ~/.cargo/bin.
+path=(~/.cargo/bin /opt/homebrew/opt/rustup/bin /opt/homebrew/bin /opt/homebrew/sbin $path)
+export EDITOR=${EDITOR:-nvim}
+
+# Homebrew is a single-user install: only its owner can write to it, and brew
+# refuses to run as root. Everyone else runs it as the owner through sudo
+# (their own password; admins only). cd /tmp because the owner may not be
+# able to read the caller's current directory.
+if [[ ! -O /opt/homebrew ]]; then
+  brew() {
+    (cd /tmp && sudo -H -u "$(stat -f %Su /opt/homebrew)" /opt/homebrew/bin/brew "$@")
+  }
+fi
+
+# History
+HISTSIZE=100000
+SAVEHIST=$HISTSIZE
+setopt EXTENDED_HISTORY      # store timestamps
+setopt INC_APPEND_HISTORY    # write each command as it runs, not at exit
+setopt HIST_IGNORE_DUPS
+setopt INTERACTIVE_COMMENTS
+
+# Completion; per-user completions (compdef, complete) go after this.
+autoload -Uz compinit && compinit
+autoload -Uz bashcompinit && bashcompinit
+
+# fzf: Ctrl+R history search, Alt+C cd. Its Ctrl+T file picker is replaced
+# by transpose-chars below.
+eval "$(fzf --zsh)"
+eval "$(zoxide init zsh)"    # z <dir fragment>
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Line editing. Empty WORDCHARS makes Alt+Backspace stop at / . - _
+WORDCHARS=
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^G' edit-command-line     # edit the command line in $EDITOR
+bindkey '^U' backward-kill-line
+bindkey '^T' transpose-chars
+# Alt+Left/Right move by word. Terminals send Esc [1;3D/C (xterm style) or,
+# with iTerm's "Option as Esc+", Esc Esc [D/C; zsh binds neither by default.
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+bindkey '^[^[[D'  backward-word
+bindkey '^[^[[C'  forward-word
+
+# Prompt: ~/path (git branch, or jj bookmark+change) %, red after a failure.
+# Git is asked first: jj claims every directory below a jj repo, including
+# git worktrees nested in it, and would show the main checkout's change there.
+_prompt_vcs() {
+  local top ref
+  top=$(git rev-parse --show-toplevel 2>/dev/null)
+  if [[ -n $top && ! -d $top/.jj ]]; then
+    ref=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+  else
+    ref=$(jj log --no-graph --ignore-working-copy -r @ \
+      -T 'separate(" ", bookmarks.join(", "), change_id.shortest())' 2>/dev/null)
+  fi
+  [[ -n $ref ]] && print -n " ($ref)"
+}
+setopt PROMPT_SUBST
+PS1='%F{blue}%~%F{yellow}$(_prompt_vcs) %(?.%F{green}.%F{red})%#%f '
+
+# Aliases
+alias ls=eza
+alias ll='ls -l'
+alias less='less -R'
+alias grep='grep --color'
+alias vim=nvim
+alias vi=nvim
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias cwd='pwd | pbcopy'
+
+alias gs='git status'
+alias ga='git add'
+alias gc='git checkout'
+alias gcb='git checkout -b'
+alias gcm='git commit -m'
+alias gca='git commit --amend'
+alias gp='git pull'
+alias gph='git push origin HEAD'
+alias gf='git fetch'
+alias gst='git stash'
+alias gsp='git stash pop'
+
+# Must stay last: it wraps every zle widget defined before it.
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
