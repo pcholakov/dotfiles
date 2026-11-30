@@ -14,14 +14,14 @@ AEROSPACE=/opt/homebrew/bin/aerospace
 CONFIG="$HOME/.aerospace.toml"
 MONITOR_NAME_PATTERN='DELL'
 
-# Gap per side, in points, for a lone window of the given app bundle id.
-# The Dell is 3008pt wide: 400 leaves ~73% of the width, 600 ~60%, 750 ~50%.
+# Gap per side, in points, for a lone window of the given app bundle id (or
+# "stack" for a root accordion). The Dell is 3008pt wide: 600 leaves ~60%
+# (1808pt), the standard width for a lone window or stack; 750 ~50%.
+# Mod+F (fullscreen --no-outer-gaps) widens one window to the full monitor.
 lone_window_gap() {
   case "$1" in
-    com.googlecode.iterm2) echo 600 ;;
     com.tinyspeck.slackmacgap) echo 750 ;;
-    stack)                 echo 600 ;;   # root accordion stack
-    *)                     echo 400 ;;
+    *)                         echo 600 ;;
   esac
 }
 

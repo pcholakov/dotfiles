@@ -12,7 +12,7 @@ row (Kanata). IJKL mirror the arrow layer. The config auto-reloads on save.
 | Mod + I/J/K/L | Focus up / left / down / right |
 | Mod + Shift + I/J/K/L | Move window; moving sideways out of a stack makes it its own column again |
 | Mod + O / U | Grow / shrink focused window (also Mod + = / -) |
-| Mod + F | Fullscreen toggle |
+| Mod + F | Full-width zoom toggle (ignores the Dell margins) |
 | Mod + W | Window picker: fuzzy-pick any window on this workspace, incl. floating and Cmd+H-hidden |
 | Mod + / | Tiles: toggle side-by-side vs top/bottom |
 | Mod + , | Toggle side-by-side accordion vs columns (never vertical) |
@@ -48,10 +48,10 @@ the `lone_window_gap` table:
 
 | Case | Margin per side | Width left (of 3008pt) |
 |---|---|---|
-| iTerm2 alone | 600 | ~60% |
-| Accordion stack | 600 | ~60% |
+| Any app alone, or an accordion stack | 600 | ~60% (1808pt) |
 | Slack alone | 750 | ~50% |
-| Any other app alone | 400 | ~73% |
+
+Mod + F zooms the focused window to the full monitor width and back.
 
 It runs on focus change, workspace change, new window, Mod + , and float
 toggle.
