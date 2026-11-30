@@ -1,8 +1,7 @@
 #!/bin/bash
 # Centres a lone tiled window on the Dell monitor: while its visible workspace
-# has exactly one tiled window, the outer gap per side comes from
-# lone_window_gap (per app). A workspace whose root is an accordion stack gets
-# the default gap; anything else gets 0.
+# shows one window at a time (exactly one tiled window, or a root accordion
+# stack), the outer gap per side is CENTRED_GAP; anything else gets 0.
 #
 # AeroSpace has no window-count-dependent gaps, so this rewrites the Dell's gap
 # value in the config and reloads it. It runs from AeroSpace callbacks
@@ -14,35 +13,22 @@ AEROSPACE=/opt/homebrew/bin/aerospace
 CONFIG="$HOME/.aerospace.toml"
 MONITOR_NAME_PATTERN='DELL'
 
-# Gap per side, in points, for a lone window of the given app bundle id (or
-# "stack" for a root accordion). The Dell is 3008pt wide: 600 leaves ~60%
-# (1808pt), the standard width for a lone window or stack; 750 ~50%.
-# Mod+F (fullscreen --no-outer-gaps) widens one window to the full monitor.
-lone_window_gap() {
-  case "$1" in
-    com.tinyspeck.slackmacgap) echo 750 ;;
-    *)                         echo 600 ;;
-  esac
-}
+# The Dell is 3008pt wide: 600 per side leaves ~60% (1808pt).
+# Mod+F (fullscreen --no-outer-gaps) widens one window past it on demand.
+CENTRED_GAP=600
 
 monitor_id=$("$AEROSPACE" list-monitors --format '%{monitor-id}|%{monitor-name}' \
   | awk -F'|' -v pattern="$MONITOR_NAME_PATTERN" 'index($2, pattern) { gsub(/ /, "", $1); print $1; exit }')
 [ -n "$monitor_id" ] || exit 0
 
-tiled_app_ids=$("$AEROSPACE" list-windows --monitor "$monitor_id" --workspace visible \
-  --format '%{window-layout}|%{app-bundle-id}' \
-  | awk -F'|' '$1 ~ /tiles|accordion/ { print $2 }')
+tiled_count=$("$AEROSPACE" list-windows --monitor "$monitor_id" --workspace visible \
+  --format '%{window-layout}' | grep -cE 'tiles|accordion' || true)
 
 root_layout=$("$AEROSPACE" list-workspaces --monitor "$monitor_id" --visible \
   --format '%{workspace-root-container-layout}')
 
-if [ -n "$tiled_app_ids" ] && [ "$(printf '%s\n' "$tiled_app_ids" | wc -l)" -eq 1 ]; then
-  desired_gap=$(lone_window_gap "$tiled_app_ids")
-elif [[ "$root_layout" == *accordion ]]; then
-  # A root accordion shows one window at a time, so treat the stack like a lone
-  # window. It gets one fixed gap, whatever apps it holds, so the width doesn't
-  # jump when focus moves between apps.
-  desired_gap=$(lone_window_gap stack)
+if [ "$tiled_count" -eq 1 ] || [[ "$root_layout" == *accordion ]]; then
+  desired_gap=$CENTRED_GAP
 else
   desired_gap=0
 fi

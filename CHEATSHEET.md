@@ -42,14 +42,9 @@ up. No key closes windows (removed on purpose).
 
 ### Lone-window centring (32" Dell)
 
-`smart-gaps.sh` sets outer margins on the Dell when a workspace has one tiled
-window or is one accordion stack; otherwise windows fill the full width. Edit
-the `lone_window_gap` table:
-
-| Case | Margin per side | Width left (of 3008pt) |
-|---|---|---|
-| Any app alone, or an accordion stack | 600 | ~60% (1808pt) |
-| Slack alone | 750 | ~50% |
+`smart-gaps.sh` sets 600pt outer margins on the Dell (leaving ~60%, 1808pt)
+when a workspace has one tiled window or is one accordion stack; otherwise
+windows fill the full width. Change `CENTRED_GAP` to adjust.
 
 Mod + F zooms the focused window to the full monitor width and back.
 
