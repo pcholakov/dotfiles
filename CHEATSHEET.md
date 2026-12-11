@@ -22,7 +22,6 @@ row (Kanata). IJKL mirror the arrow layer. The config auto-reloads on save.
 | Mod + Tab | Previous workspace |
 | Mod + Shift + Tab | Move workspace to next monitor |
 | Mouse drag border | Resize tiled windows |
-| Alt + 1..5 | Focus or launch app: 1 Dia, 2 Claude, 3 iTerm2, 4 Slack, 5 Obsidian |
 
 ### Service mode: Mod + ;
 

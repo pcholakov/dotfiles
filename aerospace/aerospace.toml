@@ -86,14 +86,6 @@ exec-on-workspace-change = ['/bin/bash', '-c', '/Users/pavel/.config/aerospace/s
 
     ctrl-alt-semicolon = 'mode service'
 
-    # App launcher: focus the app (launching it if needed). AeroSpace follows
-    # the focus to whichever workspace holds the app's window.
-    alt-1 = 'exec-and-forget open -b company.thebrowser.dia'
-    alt-2 = 'exec-and-forget open -b com.anthropic.claudefordesktop'
-    alt-3 = 'exec-and-forget open -b com.googlecode.iterm2'
-    alt-4 = 'exec-and-forget open -b com.tinyspeck.slackmacgap'
-    alt-5 = 'exec-and-forget open -b md.obsidian'
-
 # Service mode: one key, then back to main mode.
 [mode.service.binding]
     esc = ['reload-config', 'mode main']

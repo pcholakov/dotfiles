@@ -40,9 +40,6 @@ The monitor match (`DELL`) and widths are set at the top of the script.
 Ctrl+Alt+W lists the focused workspace's windows (including floating and
 Cmd+H-hidden ones) in a fuzzy picker (`choose-gui`) and focuses the one picked.
 
-Alt+1..5 open or focus Dia, Claude, iTerm2, Slack and Obsidian by bundle ID;
-swap in your own apps in `aerospace.toml`.
-
 ## Kanata (built-in MacBook keyboard only)
 
 Home-row mods (S/D/F/V and L/K/J/M = Ctrl/Shift/Alt/Cmd) and a nav layer
