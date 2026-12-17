@@ -2,7 +2,7 @@
 # Fuzzy-picks a window on the focused workspace (choose-gui) and either
 #   focus (default): focuses it, or
 #   pair:            moves the focused window and the picked one to the
-#                    pair workspace (6), side by side. Run pair again from the
+#                    pair workspace (5), side by side. Run pair again from the
 #                    pair workspace to send its windows back where they came
 #                    from.
 # Windows of apps hidden with Cmd+H are listed too, marked "(hidden)": they
@@ -12,7 +12,7 @@
 aerospace=/opt/homebrew/bin/aerospace
 choose=/opt/homebrew/bin/choose
 mode=${1:-focus}
-pair_workspace=6
+pair_workspace=5
 origin_file="/tmp/aerospace-pair-origin-$USER"
 
 current_workspace=$("$aerospace" list-workspaces --focused)

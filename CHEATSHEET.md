@@ -14,11 +14,11 @@ row (Kanata). IJKL mirror the arrow layer. The config auto-reloads on save.
 | Mod + O / U | Grow / shrink focused window (also Mod + = / -) |
 | Mod + F | Full-width zoom toggle (ignores the Dell margins) |
 | Mod + W | Window picker: fuzzy-pick any window on this workspace, incl. floating and Cmd+H-hidden |
-| Mod + Shift + W | Pair: pick a window to show side by side with the focused one on workspace 6 (on this monitor); again on 6 sends both back |
+| Mod + Shift + W | Pair: pick a window to show side by side with the focused one on workspace 5 (on this monitor); again on 5 sends both back |
 | Mod + / | Tiles: toggle side-by-side vs top/bottom |
 | Mod + , | Toggle side-by-side accordion vs columns (never vertical) |
-| Mod + 1..9 | Switch workspace (6 is the pair workspace) |
-| Mod + Shift + 1..9 | Send window to workspace and follow it |
+| Mod + 1..5 | Switch workspace (1-4 always exist; 5 is the pair workspace) |
+| Mod + Shift + 1..5 | Send window to workspace and follow it |
 | Mod + Tab | Previous workspace |
 | Mod + Shift + Tab | Move workspace to next monitor |
 | Mouse drag border | Resize tiled windows |
@@ -79,7 +79,7 @@ Log: `/opt/homebrew/var/log/kanata.log`. Emergency exit: Left Ctrl + Space + Esc
 | Hold Caps (or Fn) | Nav layer (rows below) |
 | Shift, Shift (within 300ms) | Caps word on / off |
 | Caps + S / D / F / V | Plain Ctrl / Shift / Alt / Cmd (Caps+F+H deletes a word; hold Caps first) |
-| J+L + 1..5, S+F + 6..9 | AeroSpace workspace (Ctrl+Alt+number) |
+| J+L + 1..5 | AeroSpace workspace (Ctrl+Alt+number) |
 | Fn or Caps + I / J / K / L | Up / Left / Down / Right |
 | Fn or Caps + U / O | Page Up / Page Down |
 | Fn or Caps + H / N | Backspace / Forward delete |
